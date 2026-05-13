@@ -1,0 +1,85 @@
+{
+  "name": "calc-copilot-tokens",
+  "displayName": "Calc Copilot Tokens",
+  "description": "GitHub Copilot のトークン数を計算・表示する VSCode 拡張",
+  "version": "0.0.1",
+  "publisher": "rssh-jp",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "calc-copilot-tokens.tracker",
+        "name": "tokens",
+        "fullName": "Copilot Token Tracker",
+        "description": "トークン使用量を追跡しながら Copilot に質問できます（@tokens <メッセージ>）",
+        "isSticky": false
+      }
+    ],
+    "commands": [
+      {
+        "command": "calc-copilot-tokens.countSelection",
+        "title": "Copilot Tokens: 選択テキストのトークン数を表示"
+      },
+      {
+        "command": "calc-copilot-tokens.countFile",
+        "title": "Copilot Tokens: ファイル全体のトークン数を表示"
+      },
+      {
+        "command": "calc-copilot-tokens.countFromInput",
+        "title": "Copilot Tokens: テキストを入力してトークン数を計算"
+      },
+      {
+        "command": "calc-copilot-tokens.showGitHubUsage",
+        "title": "Copilot Tokens: GitHub Copilot サブスクリプション情報を表示"
+      },
+      {
+        "command": "calc-copilot-tokens.showDashboard",
+        "title": "Copilot Tokens: 使用状況ダッシュボードを開く"
+      },
+      {
+        "command": "calc-copilot-tokens.clearData",
+        "title": "Copilot Tokens: 使用量データをリセット"
+      }
+    ],
+    "configuration": {
+      "title": "Calc Copilot Tokens",
+      "properties": {
+        "calc-copilot-tokens.inputTokenPricePer1M": {
+          "type": "number",
+          "default": 750,
+          "description": "入力トークンの単価（通貨単位 / 1Mトークン）。デフォルトは ¥750（$5 × ¥150 想定）"
+        },
+        "calc-copilot-tokens.outputTokenPricePer1M": {
+          "type": "number",
+          "default": 2250,
+          "description": "出力トークンの単価（通貨単位 / 1Mトークン）。デフォルトは ¥2250（$15 × ¥150 想定）"
+        },
+        "calc-copilot-tokens.currencySymbol": {
+          "type": "string",
+          "default": "¥",
+          "description": "コスト表示に使う通貨記号（例: ¥, $, €）"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package --allow-missing-repository"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^2.24.0"
+  },
+  "dependencies": {
+    "gpt-tokenizer": "^2.1.1"
+  }
+}
