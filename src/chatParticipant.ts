@@ -7,11 +7,6 @@ export function registerChatParticipant(
   context: vscode.ExtensionContext,
   storage: SessionStorage
 ): void {
-  // vscode.chat は VS Code 1.90+ で利用可能
-  if (!('chat' in vscode)) {
-    return;
-  }
-
   const participant = vscode.chat.createChatParticipant(
     'calc-copilot-tokens.tracker',
     async (
